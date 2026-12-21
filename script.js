@@ -1,0 +1,6 @@
+function toggleNav(){document.getElementById('nav')?.classList.toggle('open')}
+function submitReview(event){event.preventDefault();const name=document.getElementById('reviewName').value.trim();const rating=document.getElementById('rating').value;const feedback=document.getElementById('reviewText').value.trim();const review={name,rating,feedback};const saved=JSON.parse(localStorage.getItem('goldenCrumbReviews')||'[]');saved.unshift(review);localStorage.setItem('goldenCrumbReviews',JSON.stringify(saved));document.getElementById('reviewMessage').textContent='Thank you! Your feedback has been saved on this browser.';event.target.reset();showReviews()}
+function showReviews(){const target=document.getElementById('reviewsList');if(!target)return;const saved=JSON.parse(localStorage.getItem('goldenCrumbReviews')||'[]');target.innerHTML=saved.map(r=>`<article class="review-item"><strong>${escapeHTML(r.name)}</strong> <span>${r.rating}</span><p>${escapeHTML(r.feedback)}</p></article>`).join('')}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sendMessage(event){event.preventDefault();document.getElementById('contactMessage').textContent='Thanks! This demo form is ready to connect to your email or backend.';event.target.reset()}
+showReviews();
